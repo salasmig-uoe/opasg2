@@ -3,8 +3,6 @@ import ballerinax/activemq.driver as _;
 import ballerinax/activemq.driver as _;
 import ballerina/log;
 import ballerina/os;
-import ballerina/io;
-
 
 // How many messages to get at any one time
 configurable int eopasThreshold = ?;
@@ -21,26 +19,14 @@ configurable boolean retryCheck = ?;
 string eopasErrorQueue = "hr_atom_healthandsafety_eopas" + "_mq_error";
 string eopasRetryQueue = "hr_atom_healthandsafety_eopas" + "_mq_retry";
 
-//Add a retry queue
-
-string eopasapi_Integration_URL = os:getEnv("CHOREO_EPOASINTERNALCONNECTION_SERVICEURL");
-string eopasapi_Integration_clientID = os:getEnv("CHOREO_EPOASINTERNALCONNECTION_CONSUMERKEY");
-string eopasapi_Integration_clientSecret = os:getEnv("CHOREO_EPOASINTERNALCONNECTION_CONSUMERSECRET");
-string eopasapi_Integration_tokenUrl = os:getEnv("CHOREO_EPOASINTERNALCONNECTION_TOKENURL");
-string eopasapi_Integration_theAPIKey = os:getEnv("CHOREO_EPOASINTERNALCONNECTION_CHOREOAPIKEY");
-
-configurable string eopasWebservUrl = ?;
-configurable string eopasAuthString = ?;
 
 boolean tranasactionFlg = false;
-
-
 
 public function main() returns error? {
 
     error? testJsonResult = testJson();
     if testJsonResult is error {
-
+        log:printError("Failed to process test JSON", testJsonResult);
     }
 
 
@@ -67,34 +53,39 @@ public function main() returns error? {
     jms:MessageProducer errorProducer = check newProducer(session, eopasErrorQueue);
 
     log:printDebug("Getting new messages");
+
     table<HRperson>|error HRPeople = getMessages(consumer);
+
     if HRPeople is error {
         log:printError(HRPeople.message(), HRPeople);
     } else {
         log:printInfo("Number of people got " + HRPeople.length().toString());
         if HRPeople.length() > 0 {
-            xml personnelXml = buildPersonelXML(HRPeople);
-            log:printInfo(personnelXml.toString());
-
-            xml assignEmployXml = buildAssignEmployableXML(HRPeople);
-            log:printInfo(assignEmployXml.toString());
-
-            // Send batches (Employment and Assignment). Failed payloads are put on error queue.
-            error? empRes = sendXmlToEopas(errorProducer, personnelXml);
-            if empRes is error {
-                log:printError("Failed to Send to EOPAS! - Employment", empRes);
+            // Sending personnel information to OpasG2
+            json personnelJson = check buildPersonelJSON(HRPeople);
+            if personnelJson is json {
+                log:printInfo(personnelJson.toJsonString());
             }
-            error? asgRes = sendXmlToEopas(errorProducer, assignEmployXml);
+            // Sending the profile information to OpasG2
+            json assignEmployJson = check buildAssignEmployableJSON(HRPeople);
+            if assignEmployJson is json {
+                log:printInfo(assignEmployJson.toString());
+            }
+            // Send batches (Employment and Assignment). Failed payloads are put on error queue.
+            error? empRes = sendJsonToOpasG2(personnelJson);
+            if empRes is error {
+               log:printError("Failed to Send Personnel to OpasG2! - Employment", empRes);
+            }
+            error? asgRes = sendJsonToOpasG2(assignEmployJson);
             if asgRes is error {
-                log:printError("Failed to Send to EOPAS! - Assignment", asgRes);
+                log:printError("Failed to Send Roles to OpasG2! - Assignment", asgRes);
             }
         }
     }
-    // TODO: Uncomment the follwing code to consume the messages from the queue
-    // jms:Error? commitRes = session->'commit();
-    // if commitRes is jms:Error {
-    //     log:printError("Unable to commit JMS session", commitRes);
-    // }
+    jms:Error? commitRes = session->'commit();
+    if commitRes is jms:Error {
+        log:printError("Unable to commit JMS session", commitRes);
+    }
 
     // Close resources
     check session->close();
@@ -140,13 +131,4 @@ public function testJson() returns error?
         log:printDebug(assignments.toString());
     }
 }
-public function xmlFromFile(string filename) returns string|error {
-    // Read input from a file
-    string|error fileContent = io:fileReadString(filename);
-    if fileContent is error {
-    }else{
-        // Process the file content
-        log:printInfo("Input file content: " + fileContent);
-    }
-    return fileContent;
-}
+

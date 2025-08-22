@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <importAssignEmploymentRole xmlns="http://www.warwickicsystems.com/Genohsis/">
+      <DataImportName>Employment Import</DataImportName>
+      <EmploymentData>
+        <diffgr:diffgram xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+          <DocumentElement xmlns="">
+            <AssignEmploymentRole diffgr:hasChanges="inserted" diffgr:id="AssignEmploymentRole1" msdata:rowOrder="1">
+              <PersonnelReference>0007</PersonnelReference>
+              <EmploymentReference>0007</EmploymentReference>
+              <EmploymentStatus>PM</EmploymentStatus>
+              <EmploymentRole>Printing</EmploymentRole>
+              <Occupation>Chief Executive Officer</Occupation>
+              <WorkTelephoneNumber>01316506206</WorkTelephoneNumber>
+              <WorkEmailAddress>Nimia.Sheepsey@example.com</WorkEmailAddress>
+              <Organisation>University of Edinburgh</Organisation>
+              <Site>Corporate Services</Site>
+              <Department>Edinburgh University Press (UoE)</Department>
+              <AreaOfWork>Corporate Services Group Unit</AreaOfWork>
+              <StartDate>1994-10-01</StartDate>
+              <DateOfBirth>1972-01-18</DateOfBirth>
+              <NationalInsuranceNumber>NY0000007</NationalInsuranceNumber>
+              <DefaultRole>true</DefaultRole>
+            </AssignEmploymentRole>
+            <AssignEmploymentRole diffgr:hasChanges="inserted" diffgr:id="AssignEmploymentRole2" msdata:rowOrder="2">
+              <PersonnelReference>0008</PersonnelReference>
+              <EmploymentReference>0008</EmploymentReference>
+              <EmploymentStatus>FX</EmploymentStatus>
+              <EmploymentRole>Researcher</EmploymentRole>
+              <Occupation>Senior Research Fellow in Food Security Early Action in Past</Occupation>
+              <WorkTelephoneNumber/>
+              <WorkEmailAddress>njensen@example.com</WorkEmailAddress>
+              <Organisation>University of Edinburgh</Organisation>
+              <Site>College of Medicine and Veterinary Medicine</Site>
+              <Department>Royal Dick Veterinary Studies</Department>
+              <AreaOfWork>Royal (Dick) School of Veterinary Studies</AreaOfWork>
+              <StartDate>2023-08-17</StartDate>
+              <DateOfBirth>1980-01-19</DateOfBirth>
+              <NationalInsuranceNumber>NY0000008</NationalInsuranceNumber>
+              <DefaultRole>true</DefaultRole>
+            </AssignEmploymentRole>
+          </DocumentElement>
+        </diffgr:diffgram>
+      </EmploymentData>
+    </importAssignEmploymentRole>
+  </s:Body>
+</s:Envelope>

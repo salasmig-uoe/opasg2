@@ -1,0 +1,25 @@
+<Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="sampleout.xsd" xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+                                    <Body xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                        <importPersonnel>
+                                            <DataImportName>Personnel Import</DataImportName>
+                                            <PersonnelData>
+                                                <diffgram >
+                                                    <DocumentElement xmlns="">
+                                                        <Personnel >
+                                                            <PersonnelReference>286544</PersonnelReference>
+                                                            <FamilyName>Humfinger</FamilyName>
+                                                            <GivenName>RalphTESTHM</GivenName>
+                                                            <Title>DR</Title>
+                                                            <PersonalEmailAddress/>
+                                                            <EmploymentStatus>FX</EmploymentStatus>
+                                                            <EmploymentTerminationDate/>
+                                                            <PortalShowHelpOnStartUp>true</PortalShowHelpOnStartUp>
+                                                            <SuspendPortalAccess>false</SuspendPortalAccess>
+                                                        </Personnel>
+                                                    </DocumentElement>
+                                                </diffgram>
+                                            </PersonnelData>
+                                        </importPersonnel>
+                                    </Body>
+                                </Envelope>

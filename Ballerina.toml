@@ -1,0 +1,14 @@
+[package]
+org = "universityofedinburgh"
+name = "eopasIntegration"
+version = "0.1.0"
+distribution = "2201.10.3"
+
+[build-options]
+observabilityIncluded = true
+
+[[dependency]]
+org = "universityofedinburgh"
+name = "java.jms"
+version = "1.0.2"
+#repository = "local"

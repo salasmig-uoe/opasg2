@@ -1,0 +1,38 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+    <s:Body xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:s="http://www.w3.org/2001/XMLSchema-instance">
+        <importPersonnel xmlns="http://www.warwickicsystems.com/Genohsis/">
+            <DataImportName>Personnel Import</DataImportName>
+            <PersonnelData>
+                <diffgr:diffgram xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+                    <DocumentElement xmlns="">
+                        <Personnel diffgr:hasChanges="inserted" diffgr:id="Personnel1" msdata:rowOrder="1">
+                            <PersonnelReference>0007</PersonnelReference>
+                            <FamilyName>Sheepsey</FamilyName>
+                            <GivenName>Nicky</GivenName>
+                            <Title>MRS.</Title>
+                            <PersonalEmailAddress>Nimia.Sheepsey@example.com</PersonalEmailAddress>
+                            <EmploymentStatus>PM</EmploymentStatus>
+                            <DateOfBirth>1972-01-18</DateOfBirth>
+                            <NationalInsuranceNumber>NY0000007</NationalInsuranceNumber>
+                            <PortalShowHelpOnStartUp>true</PortalShowHelpOnStartUp>
+                            <SuspendPortalAccess>false</SuspendPortalAccess>
+                        </Personnel>
+                        <Personnel diffgr:hasChanges="inserted" diffgr:id="Personnel2" msdata:rowOrder="2">
+                            <PersonnelReference>0008</PersonnelReference>
+                            <FamilyName>Jensen</FamilyName>
+                            <GivenName>Nathan</GivenName>
+                            <Title>MR.</Title>
+                            <PersonalEmailAddress>njensen@example.com</PersonalEmailAddress>
+                            <EmploymentStatus>FX</EmploymentStatus>
+                            <DateOfBirth>1980-01-19</DateOfBirth>
+                            <NationalInsuranceNumber>NY0000008</NationalInsuranceNumber>
+                            <PortalShowHelpOnStartUp>true</PortalShowHelpOnStartUp>
+                            <SuspendPortalAccess>false</SuspendPortalAccess>
+                        </Personnel>
+                    </DocumentElement>
+                </diffgr:diffgram>
+            </PersonnelData>
+        </importPersonnel>
+    </s:Body>
+</s:Envelope>
+
